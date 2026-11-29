@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="현장 품질관리자가 만든 건설 품질서류 자동화. 압축강도·자재검수·성적서·사진대지를 감리 양식 그대로 자동 작성. 가격 공개, 7일 50% 환불.">
+<link rel="canonical" href="https://sayoung001.github.io/barbe/cafe.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바흐브 Barbe">
+<meta property="og:title" content="감리 양식 그대로, 품질서류가 자동으로 채워집니다 | 바흐브">
+<meta property="og:description" content="현장 품질관리자가 만든 품질서류 자동화. 압축강도·자재검수·성적서·사진대지, 가격 전부 공개 · 7일 써 보고 50% 환불.">
+<meta property="og:url" content="https://sayoung001.github.io/barbe/cafe.html">
+<meta property="og:image" content="https://sayoung001.github.io/barbe/img/cafe-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>바흐브: 현장 양식 그대로 채워지는 품질서류 자동화</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* Hallmark · v2.0.0 · shape: 카페 홍보 단면 · theme: barbe system (by request, 기존 체계·테마 딜 없음) · genre: modern-minimal · posture: restrained · hero: banner · nav: 검정 머리띠(워드마크+링크 2) · footer: 마스트+3열 · job: contact · signature: 흐름도(칠판 사진→사람 확인→서류) · surface: absolute */
+/* critique: 화면 캡처는 전부 슬롯이며 게시 전 가상 데이터 실캡처로 교체. 숫자는 운영 기록(테스트 737, 판독 51/51, 레슨 63)만 사용, 발명 금지 */
+/* 참고(한국어·기존 체계 예외로 남김): 24b 간격은 barbe 소개·견적 페이지와 동일 체계 */
+/* 참고: 38iii 히어로 노랑 강조어 1회는 barbe 공통 시그니처 장치 */
+/* 참고: 44c 히어로 접지는 카페 유입 정보형 페이지의 의도된 구성 */
+/* Hallmark · waive 78 · 섹션 제목 크기 단계 · 한국어 본문 밀도에서 52px급 제목은 과대하여 barbe 기존 페이지와 같은 28~30px 단계를 유지함 */
+/* 참고(Floor라 waive 불가, 한국어 판매 페이지 예외로 존치): 63 가운뎃점 나열(판매자용 pre 문구), 67 STANDARD 등 크몽 단계명 */
+:root{
+  --ink:#111111; --ink-soft:#333333; --ink-dim:#6B6B6B;
+  --paper:#FFFFFF; --paper-warm:#F7F6F3; --line:#E3E1DC;
+  --accent:#FFD400; --accent-ink:#111111;
+  --white:#FFFFFF; --band-dim:#D8D6D0; --band-line:#444444; --band-hover:#2a2a2a;
+  --band-ghost:#555555; --foot-dim:#9A978F; --accent-hover:#FFDE3D; --tag-bg:rgba(255,255,255,.85);
+  --svc-a:#FFD400; --svc-b:#2563EB; --svc-c:#15803D; --svc-d:#EA580C; --svc-e:#7C3AED;
+  --font-body:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  --radius:10px; --radius-sm:6px;
+  --w-max:1040px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:var(--font-body);color:var(--ink);background:var(--paper);
+  line-height:1.65;word-break:keep-all;font-size:16px}
+a{color:inherit}
+img,svg{max-width:100%;height:auto}
+.wrap{max-width:var(--w-max);margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{line-height:1.3;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:clamp(22px,3.2vw,30px);margin-bottom:8px}
+.sec-lead{color:var(--ink-dim);margin-bottom:28px}
+:focus-visible{outline:3px solid var(--focus,var(--accent-ink));outline-offset:2px}
+.band,.hero,footer{--focus:var(--accent)}
+.btn-primary{--focus:var(--accent-ink)}
+.btn-primary:focus-visible{outline-offset:-5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 머리띠 */
+.band{background:var(--ink);color:var(--white);padding:14px 0}
+.band .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.band .logo{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.band .logo em{font-style:normal;color:var(--accent)}
+.band nav{margin-left:auto;display:flex;gap:8px}
+.band nav a{color:var(--white);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:var(--radius-sm);min-height:44px;display:inline-flex;align-items:center}
+.band nav a:hover{background:var(--band-hover)}
+
+/* 히어로 */
+.hero{background:var(--ink);color:var(--white);border-bottom:none;padding:64px 0 72px}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em;max-width:17em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{margin-top:14px;font-size:clamp(16px,2.2vw,19px);color:var(--band-dim);max-width:34em}
+.cta-row{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-height:52px;padding:10px 20px;
+  border-radius:var(--radius-sm);font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;
+  transition:background-color .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-disabled="true"],.copy-btn:disabled{opacity:.5;pointer-events:none}
+.btn-ghost{border-color:var(--band-ghost);color:var(--white)}
+.btn-ghost:hover{border-color:var(--white)}
+.chips{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--band-line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--band-dim)}
+.chip strong{color:var(--white)}
+
+/* 공통 카드 */
+.cards{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--paper)}
+.muted{color:var(--ink-dim);font-size:14.5px}
+
+/* 이런 분께 */
+.who{background:var(--paper-warm)}
+.who .cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.who .card strong{display:block;margin-bottom:6px}
+
+/* 흐름 그림 */
+.flow-fig{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--paper);overflow-x:auto}
+.flow-fig svg{min-width:720px;display:block}
+.flow-fig figcaption{margin-top:10px;font-size:14px;color:var(--ink-dim)}
+
+/* 서비스 */
+.svc-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.svc{border:1px solid var(--line);border-radius:var(--radius);overflow:clip;background:var(--paper);display:flex;flex-direction:column}
+.svc-head{padding:12px 18px;font-weight:800;display:flex;align-items:center;gap:10px}
+.svc-head .tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--tag-bg);color:var(--ink)}
+.svc-a .svc-head{background:var(--svc-a);color:var(--ink)}
+.svc-b .svc-head{background:var(--svc-b);color:var(--white)}
+.svc-c .svc-head{background:var(--svc-c);color:var(--white)}
+.svc-d .svc-head{background:var(--svc-d);color:var(--ink)}
+.svc-e .svc-head{background:var(--svc-e);color:var(--white)}
+.svc-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc-body p{font-size:14.5px;color:var(--ink-soft)}
+.price-line{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.price-line span{border:1px solid var(--line);border-radius:var(--radius-sm);padding:5px 10px;font-size:13.5px;background:var(--paper-warm)}
+.price-line b{font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--paper-warm);font-weight:700}
+.opt-note{margin-top:10px;font-size:13.5px;color:var(--ink-dim)}
+
+/* 진행 순서 */
+.steps{counter-reset:step;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 16px 58px;position:relative;background:var(--paper)}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:16px;
+  width:30px;height:30px;border-radius:999px;background:var(--ink);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.step strong{display:block;margin-bottom:4px}
+.step p{font-size:14px;color:var(--ink-soft)}
+
+/* 약속 */
+.promise{background:var(--paper-warm)}
+.promise .cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.promise .card strong::before{content:"";display:inline-block;width:12px;height:12px;background:var(--accent);margin-right:8px}
+.promise .card strong{display:block;margin-bottom:6px}
+.promise .card p{font-size:14.5px;color:var(--ink-soft)}
+
+/* 사후관리 */
+.after .cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.after .card h3{font-size:17px;margin-bottom:8px}
+.after .card ul{padding-left:18px;font-size:14.5px;color:var(--ink-soft)}
+.after .card ul li{margin:4px 0}
+.badge{display:inline-block;background:var(--ink);color:var(--accent);border-radius:999px;font-size:12.5px;font-weight:700;padding:3px 10px;margin-left:8px;vertical-align:middle}
+
+/* 푸터 */
+footer{background:var(--ink);color:var(--band-dim);padding:48px 0;font-size:14.5px}
+footer .logo{font-weight:800;color:var(--white);font-size:17px}
+footer .logo em{font-style:normal;color:var(--accent)}
+footer a{color:var(--white)}
+footer .foot-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+footer .cap{margin-top:26px;font-size:12.5px;color:var(--foot-dim)}
+
+/* 판매자용 */
+.seller{background:var(--paper-warm)}
+details{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:16px 18px;min-height:44px}
+details .inner{padding:0 18px 18px;border-top:1px solid var(--line)}
+pre.copytext{white-space:pre-wrap;background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:16px;font-family:var(--font-body);font-size:14.5px;line-height:1.7;margin-top:14px}
+.copy-btn{margin-top:10px;min-height:44px;padding:10px 18px;border-radius:var(--radius-sm);border:2px solid var(--ink);
+  background:var(--paper);font-weight:700;font-size:14.5px;cursor:pointer;font-family:var(--font-body)}
+.copy-btn:hover{background:var(--accent)}
+.copy-btn:active{transform:translateY(1px)}
+.seller .note{font-size:13.5px;color:var(--ink-dim);margin-bottom:16px}
+
+
+.flow-fig svg.flow-v{display:none}
+@media (max-width:640px){
+  .flow-fig{overflow-x:visible}
+  .flow-fig svg.flow-h{display:none}
+  .flow-fig svg.flow-v{display:block;min-width:0;width:100%;max-width:400px;margin:0 auto}
+}
+@media (max-width:480px){
+  section{padding:44px 0}
+  .step{padding-left:56px}
+}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="wrap">
+    <span class="logo">바흐브 <em>Barbe</em></span>
+    <nav>
+      <a href="https://sayoung001.github.io/barbe/">소개 사이트</a>
+      <a href="https://sayoung001.github.io/barbe/quote.html">1분 견적</a>
+    </nav>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>감리 양식 <em>그대로</em>,<br>품질서류가 자동으로 채워집니다</h1>
+    <p class="sub">현장 품질관리자가 자기 현장에서 쓰려고 만든 프로그램을, 선생님 현장의 양식에 맞춰 구축해 드립니다. 양식을 바꾸라고 하지 않습니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://sayoung001.github.io/barbe/quote.html">1분 만에 견적 내보기</a>
+      <a class="btn btn-ghost" href="https://sayoung001.github.io/barbe/">프로그램 소개 보기</a>
+    </div>
+    <div class="chips">
+      <span class="chip">현장 품질관리자 <strong>직접 개발·운영 중</strong></span>
+      <span class="chip">자동 테스트 <strong>737건</strong> 통과 후 납품</span>
+      <span class="chip">칠판 손글씨 판독 <strong>51/51</strong> (운영 기록)</span>
+      <span class="chip">실제 서류 사고 기록 <strong>63건</strong>을 검사 규칙으로</span>
+    </div>
+  </div>
+</section>
+
+<section class="who">
+  <div class="wrap">
+    <h2>이런 일에 저녁 시간을 쓰고 계시다면</h2>
+    <p class="sec-lead">반복 서류는 프로그램이 채우고, 사람은 확인만 하면 됩니다.</p>
+    <div class="cards">
+      <div class="card"><strong>압축강도 칠판 사진 옮겨 적기</strong><p class="muted">타설마다 칠판 사진 보고 시험목록·시험일지·실시대장·사진대지에 같은 값을 네 번 적는 일.</p></div>
+      <div class="card"><strong>송장 보고 자재 서류 만들기</strong><p class="muted">납품서 하나로 검수요청서·수불부·관리대장·사진대지까지, 업체 표기(㈜ 위치까지) 맞춰 가며 적는 일.</p></div>
+      <div class="card"><strong>월말 성적서·실적보고 취합</strong><p class="muted">성적서 PDF를 대장에 옮기고, 월간 실적보고서 줄 수를 세어 맞추는 일.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>어떻게 돌아가나</h2>
+    <p class="sec-lead">사진·PDF를 읽고, 쓰기 전에 반드시 사람 확인을 거쳐, 쓰시던 엑셀 양식의 정확한 칸에 기록합니다.</p>
+    <figure class="flow-fig">
+      <svg class="flow-h" viewBox="0 0 960 230" role="img" aria-label="칠판 사진과 송장, 성적서가 AI 판독과 사람 확인을 거쳐 시험일지, 대장, 사진대지로 채워지는 흐름도">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+          </marker>
+        </defs>
+        <g font-family="Pretendard Variable,Pretendard,sans-serif" font-size="15">
+          <!-- 입력 -->
+          <rect x="10" y="20" width="190" height="54" rx="8" fill="#F7F6F3" stroke="#E3E1DC"/>
+          <text x="105" y="43" text-anchor="middle" font-weight="700">칠판·송장 사진</text>
+          <text x="105" y="63" text-anchor="middle" fill="#6B6B6B" font-size="13">촬영 원본 그대로</text>
+          <rect x="10" y="88" width="190" height="54" rx="8" fill="#F7F6F3" stroke="#E3E1DC"/>
+          <text x="105" y="111" text-anchor="middle" font-weight="700">성적서 PDF</text>
+          <text x="105" y="131" text-anchor="middle" fill="#6B6B6B" font-size="13">1바이트도 안 고침</text>
+          <rect x="10" y="156" width="190" height="54" rx="8" fill="#F7F6F3" stroke="#E3E1DC"/>
+          <text x="105" y="179" text-anchor="middle" font-weight="700">현장 사진 폴더</text>
+          <text x="105" y="199" text-anchor="middle" fill="#6B6B6B" font-size="13">날짜·공종 규칙</text>
+          <!-- AI 판독 -->
+          <rect x="280" y="80" width="170" height="70" rx="8" fill="#111111"/>
+          <text x="365" y="109" text-anchor="middle" fill="#FFFFFF" font-weight="700">AI 2모델 교차 판독</text>
+          <text x="365" y="131" text-anchor="middle" fill="#FFD400" font-size="13">값이 다르면 멈춤</text>
+          <!-- 사람 확인 -->
+          <rect x="520" y="80" width="170" height="70" rx="8" fill="#FFD400"/>
+          <text x="605" y="109" text-anchor="middle" font-weight="800">사람 확인 창</text>
+          <text x="605" y="131" text-anchor="middle" font-size="13">판정은 선생님이</text>
+          <!-- 출력 -->
+          <rect x="760" y="20" width="190" height="54" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+          <text x="855" y="52" text-anchor="middle" font-weight="700">시험일지·시험목록</text>
+          <rect x="760" y="88" width="190" height="54" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/>
+          <text x="855" y="120" text-anchor="middle" font-weight="700">실시대장·수불부</text>
+          <rect x="760" y="156" width="190" height="54" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+          <text x="855" y="188" text-anchor="middle" font-weight="700">사진대지·보고서</text>
+          <!-- 화살표 -->
+          <path d="M200 47 C 245 47, 245 100, 278 103" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M200 115 L 278 115" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M200 183 C 245 183, 245 130, 278 127" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M450 115 L 518 115" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M690 103 C 725 100, 725 47, 758 47" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M690 115 L 758 115" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M690 127 C 725 130, 725 183, 758 183" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+        </g>
+      </svg>
+      <svg class="flow-v" viewBox="0 0 360 620" role="img" aria-label="칠판 사진과 송장, 성적서가 AI 판독과 사람 확인을 거쳐 시험일지, 대장, 사진대지로 채워지는 흐름도(세로)"><defs><marker id="arrv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs><g font-family="Pretendard Variable,Pretendard,sans-serif" font-size="15"><text x="20" y="14" font-size="12.5" font-weight="700" fill="#6B6B6B">넣는 것</text><rect x="20" y="22" width="320" height="56" rx="8" fill="#F7F6F3" stroke="#E3E1DC" stroke-width="1"/><text x="180" y="46" text-anchor="middle" font-weight="700" fill="#111111">칠판·송장 사진</text><text x="180" y="66" text-anchor="middle" font-size="13" fill="#6B6B6B">촬영 원본 그대로</text><rect x="20" y="84" width="320" height="56" rx="8" fill="#F7F6F3" stroke="#E3E1DC" stroke-width="1"/><text x="180" y="108" text-anchor="middle" font-weight="700" fill="#111111">성적서 PDF</text><text x="180" y="128" text-anchor="middle" font-size="13" fill="#6B6B6B">1바이트도 안 고침</text><rect x="20" y="146" width="320" height="56" rx="8" fill="#F7F6F3" stroke="#E3E1DC" stroke-width="1"/><text x="180" y="170" text-anchor="middle" font-weight="700" fill="#111111">현장 사진 폴더</text><text x="180" y="190" text-anchor="middle" font-size="13" fill="#6B6B6B">날짜·공종 규칙</text><path d="M180 204 L 180 236" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrv)"/><rect x="20" y="240" width="320" height="56" rx="8" fill="#111111"/><text x="180" y="264" text-anchor="middle" font-weight="700" fill="#FFFFFF">AI 2모델 교차 판독</text><text x="180" y="284" text-anchor="middle" font-size="13" fill="#FFD400">값이 다르면 멈춤</text><path d="M180 298 L 180 330" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrv)"/><rect x="20" y="334" width="320" height="56" rx="8" fill="#FFD400"/><text x="180" y="358" text-anchor="middle" font-weight="800" fill="#111111">사람 확인 창</text><text x="180" y="378" text-anchor="middle" font-size="13" fill="#111111">판정은 선생님이</text><path d="M180 392 L 180 424" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#arrv)"/><text x="20" y="442" font-size="12.5" font-weight="700" fill="#6B6B6B">채워지는 서류</text><rect x="20" y="450" width="320" height="46" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="180" y="479" text-anchor="middle" font-weight="700" fill="#111111">시험일지·시험목록</text><rect x="20" y="504" width="320" height="46" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><text x="180" y="533" text-anchor="middle" font-weight="700" fill="#111111">실시대장·수불부</text><rect x="20" y="558" width="320" height="46" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><text x="180" y="587" text-anchor="middle" font-weight="700" fill="#111111">사진대지·보고서</text></g></svg>
+      <figcaption>기록 전에 자동 백업, 기록 후 "바뀐 칸 N개 / 바뀌면 안 되는 칸 0개" 검증까지 통과해야 저장됩니다. 원본 증빙(성적서·의뢰시험 사진)은 어떤 경우에도 고치지 않습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>서비스와 가격</h2>
+    <p class="sec-lead">가격은 전부 공개합니다. 필요한 것만 고르시고, 견적 페이지에서 조합하면 합계가 바로 나옵니다.</p>
+    <div class="svc-grid">
+      <div class="svc svc-a">
+        <div class="svc-head">A 압축강도·물성시험 <span class="tag">대표</span></div>
+        <div class="svc-body">
+          <p>칠판 사진을 읽어 시험목록·시험일지·실시대장·사진대지까지 완성. 재령 7·28일 자동 계산, KS F 4009 기준 판정 보조.</p>
+          <div class="price-line"><span>STANDARD <b>5만</b></span><span>DELUXE <b>10만</b></span><span>PREMIUM <b>70만</b></span></div>
+        </div>
+      </div>
+      <div class="svc svc-b">
+        <div class="svc-head">B 자재검수</div>
+        <div class="svc-body">
+          <p>납품서(송장) 사진을 읽어 자재검수요청서·수불부·관리대장·사진대지 작성. 업체별 표기 계열을 그대로 따릅니다.</p>
+          <div class="price-line"><span>STANDARD <b>14만</b></span><span>DELUXE <b>19만</b></span><span>PREMIUM <b>23만</b></span></div>
+        </div>
+      </div>
+      <div class="svc svc-c">
+        <div class="svc-head">C 성적서·월간보고</div>
+        <div class="svc-body">
+          <p>시험기관 성적서 PDF를 대장으로 집계하고 월간 실적보고서(별지 42호 계열) 준비까지.</p>
+          <div class="price-line"><span>STANDARD <b>5만</b></span><span>DELUXE <b>10만</b></span><span>PREMIUM <b>15만</b></span></div>
+        </div>
+      </div>
+      <div class="svc svc-d">
+        <div class="svc-head">D 사진정리·사진대지</div>
+        <div class="svc-body">
+          <p>현장 사진을 날짜·공종별로 정리하고 사진대지 자동 작성. 제출용은 EXIF·위치정보 제거.</p>
+          <div class="price-line"><span>STANDARD <b>3만</b></span><span>DELUXE <b>5만</b></span><span>PREMIUM <b>8만</b></span></div>
+        </div>
+      </div>
+      <div class="svc svc-e">
+        <div class="svc-head">E 시험일지</div>
+        <div class="svc-body">
+          <p>압축강도·물성 외 시험일지(종류별)를 재령 계산·판정 보조와 함께 자동 작성.</p>
+          <div class="price-line"><span>STANDARD <b>3만</b></span><span>DELUXE <b>5만</b></span><span>PREMIUM <b>8만</b></span></div>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="svc-head" style="background:var(--paper-warm)">추가 옵션</div>
+        <div class="svc-body">
+          <table>
+            <tr><th>맞춤 자동화 1기능</th><td>5만</td></tr>
+            <tr><th>CSI 연계(임시저장까지)</th><td>각 5만</td></tr>
+            <tr><th>자재 추가(B)</th><td>1만/가지</td></tr>
+            <tr><th>현장 변경</th><td>2만</td></tr>
+            <tr><th>빠른 마감(기간 절반)</th><td>10만</td></tr>
+          </table>
+          <p class="opt-note">결제 10만 원마다 간단 기능 1건 무료(옵션에 있는 기능 제외). CSI 최종 등록은 고객 계정에서 직접.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>진행 순서</h2>
+    <p class="sec-lead">결제 전에 되는지부터 알려 드립니다. 안 되는 건 환불이 아니라, 처음부터 받지 않습니다.</p>
+    <div class="steps">
+      <div class="step"><strong>카톡으로 문의</strong><p>쓰시는 양식 사본(기입된 2~3개월분)을 보내 주세요.</p></div>
+      <div class="step"><strong>가능 여부 회신 (결제 전)</strong><p>되는 것/안 되는 것을 먼저 알려 드립니다.</p></div>
+      <div class="step"><strong>크몽 결제 + 보안 약정서</strong><p>약정서 서명 전에는 자료를 받지 않습니다.</p></div>
+      <div class="step"><strong>요청서 1장 작성</strong><p>자료가 다 온 날부터 작업일을 셉니다(3~14일).</p></div>
+      <div class="step"><strong>사본에서 구축 → 검증 → 전달</strong><p>인수 리포트와 함께 프로그램을 드립니다.</p></div>
+      <div class="step"><strong>7일 써 보고 결정</strong><p>불만족이면 50% 환불. 이유는 묻지 않습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="wrap">
+    <h2>다섯 가지 약속</h2>
+    <p class="sec-lead">법정 서류를 다루는 도구라서, 편의보다 안전을 먼저 설계했습니다.</p>
+    <div class="cards">
+      <div class="card"><strong>원본은 건드리지 않습니다</strong><p>사본에서 만들고, 기록 전 백업·기록 후 검증을 통과한 것만 적용합니다.</p></div>
+      <div class="card"><strong>판정은 선생님이 하십니다</strong><p>프로그램은 보조 도구입니다. 확인 창을 거치지 않으면 기록되지 않습니다.</p></div>
+      <div class="card"><strong>AI 비용은 투명하게</strong><p>사진 판독은 선생님 본인 AI 계정으로 결제됩니다(사진 1장 약 30원, 월 수천 원 수준). 회사 보안정책상 외부 전송이 곤란하면 수기 입력 방식으로 구성합니다.</p></div>
+      <div class="card"><strong>7일 50% 환불</strong><p>받고 7일 써 보시고 아니다 싶으면 결제액의 50%를 돌려드립니다(주문당 1회).</p></div>
+      <div class="card"><strong>자료는 쓰고 파기합니다</strong><p>제공 자료는 이 작업에만 쓰고, 종료 후 14일 안에 파기하고 확인서를 드립니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <div class="wrap">
+    <h2>납품 후에도</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>무료 AS <span class="badge">영구</span></h3>
+        <ul>
+          <li>납품 범위 안의 오류는 기간 없이 무료로 고칩니다.</li>
+          <li>문의는 카카오톡 채널로, 24시간 안에 답변.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>유지관리 구독 <span class="badge">월 1만 원 · 선택</span></h3>
+        <ul>
+          <li>감리 양식이 바뀌면 맞춰 드립니다.</li>
+          <li>다음 달 시트·폴더 준비, 우선 응대.</li>
+          <li>월 1건 작은 기능 추가.</li>
+          <li>계좌이체, 현장 준공 시 종료.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>품질을 위한 접수 제한</h3>
+        <ul>
+          <li>직접 구축·검증하므로 주당 접수 건수를 제한합니다.</li>
+          <li>마감 시 대기 순번을 안내드립니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">바흐브 <em>Barbe</em></span>
+    <div class="foot-grid">
+      <div>
+        <p><strong>문의</strong></p>
+        <p>카카오톡 채널 <strong>바흐브_품질</strong><br>답변은 24시간 안에 드립니다.</p>
+      </div>
+      <div>
+        <p><strong>바로가기</strong></p>
+        <p><a href="https://sayoung001.github.io/barbe/">프로그램 소개</a><br>
+           <a href="https://sayoung001.github.io/barbe/quote.html">1분 견적 내기</a></p>
+      </div>
+      <div>
+        <p><strong>결제</strong></p>
+        <p>구축은 크몽 안전결제로 진행합니다.<br>유지관리 구독(월 1만 원)만 계좌이체입니다.</p>
+      </div>
+    </div>
+    <p class="cap">화면 캡처는 가상 현장 데이터입니다. 실제 현장 자료·실명·양식은 어떤 홍보물에도 쓰지 않습니다.</p>
+  </div>
+</footer>
+
+
+
+
+</body>
+</html>
